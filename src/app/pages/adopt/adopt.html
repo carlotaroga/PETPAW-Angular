@@ -1,0 +1,109 @@
+<!-- Pagina de adopcion: filtros y listado de mascotas. -->
+<main class="page-wrap adopta-main">
+  <section class="adopta-hero">
+    <div>
+      <h1>Mascotas en <span class="title-accent">adopción</span></h1>
+      <p>
+        Cientos de perros y gatos esperan un hogar protector y responsable. Filtra por
+        ubicación y características para encontrar a tu nuevo amigo.
+      </p>
+    </div>
+
+    <form class="filters" [formGroup]="filterForm" aria-label="Filtros de adopción">
+      <div class="filter-field">
+        <label class="sr-only" for="filter-community">Comunidad autónoma</label>
+        <select id="filter-community" formControlName="communityId">
+          <option value="">Comunidad autónoma</option>
+          @for (community of availableCommunityOptions(); track community.value) {
+            <option [value]="community.value">{{ community.label }}</option>
+          }
+        </select>
+      </div>
+
+      @if (hasSelectedCommunity()) {
+        <div class="filter-field">
+          <label class="sr-only" for="filter-province">Provincia</label>
+          <select
+            id="filter-province"
+            formControlName="provinceId"
+            [disabled]="availableProvinceOptions().length === 0">
+            <option value="">Provincia</option>
+            @for (province of availableProvinceOptions(); track province.value) {
+              <option [value]="province.value">{{ province.label }}</option>
+            }
+          </select>
+        </div>
+      }
+
+      <div class="filter-field">
+        <label class="sr-only" for="filter-species">Especie</label>
+        <select id="filter-species" formControlName="speciesId">
+          <option value="">Especie</option>
+          @for (species of speciesOptions(); track species.value) {
+            <option [value]="species.value">{{ species.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label class="sr-only" for="filter-breed">Raza</label>
+        <select id="filter-breed" formControlName="breed" [disabled]="availableBreedOptions().length === 0">
+          <option value="">Raza</option>
+          @for (breed of availableBreedOptions(); track breed.value) {
+            <option [value]="breed.value">{{ breed.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label class="sr-only" for="filter-gender">Genero</label>
+        <select id="filter-gender" formControlName="gender">
+          <option value="">Género</option>
+          <option value="macho">Macho</option>
+          <option value="hembra">Hembra</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label class="sr-only" for="filter-age">Rango de edad</label>
+        <select id="filter-age" formControlName="ageRange">
+          <option value="">Rango de edad</option>
+          <option value="0-3">0 - 3 años</option>
+          <option value="4-7">4 - 7 años</option>
+          <option value="8+">8+ años</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label class="sr-only" for="filter-size">Tamaño</label>
+        <select id="filter-size" formControlName="sizeId">
+          <option value="">Tamaño</option>
+          @for (size of sizeOptions(); track size.value) {
+            <option [value]="size.value">{{ size.label }}</option>
+          }
+        </select>
+      </div>
+    </form>
+
+    <p class="filter-summary" aria-live="polite">{{ resultSummary() }}</p>
+
+    @if (errorMessage()) {
+      <p class="filter-error" role="alert">{{ errorMessage() }}</p>
+    }
+  </section>
+
+  @if (isLoading()) {
+    <p class="empty-state">Cargando mascotas...</p>
+  } @else if (filteredPets().length > 0) {
+    <div class="list-cards">
+      @for (pet of filteredPets(); track pet.id) {
+        <app-card [pet]="pet"></app-card>
+      }
+    </div>
+  } @else {
+    <p class="empty-state">
+      No hay mascotas que coincidan con esos filtros. Prueba a quitar alguno para ver más
+      resultados.
+    </p>
+  }
+</main>

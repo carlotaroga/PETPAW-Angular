@@ -1,0 +1,274 @@
+<!-- Panel privado de protectora para gestionar las mascotas asociadas a su shelter. -->
+<main class="shelter-shell">
+  <section class="shelter-hero">
+    <div>
+      <p class="shelter-kicker">Panel privado</p>
+      <h1 class="shelter-title">Gestiona las mascotas de tu protectora</h1>
+      <p class="shelter-subtitle">
+        Crea, actualiza o elimina fichas de forma sencilla. Solo verás las mascotas asociadas a tu shelter.
+      </p>
+    </div>
+
+    <div class="shelter-hero-card">
+      <p class="hero-card-label">Protectora</p>
+      <h2>{{ shelter()?.name || 'Cargando...' }}</h2>
+      <p class="hero-card-meta">{{ shelterMeta() }}</p>
+      <div class="hero-card-actions">
+        <button class="btn-primary" type="button" (click)="openFormForCreate()">
+          <i class="bi bi-plus-lg"></i>
+          Nueva mascota
+        </button>
+        <button class="btn-secondary" type="button" (click)="signOut()">
+          <i class="bi bi-box-arrow-right"></i>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelter-grid">
+    <aside class="shelter-sidebar">
+      <article class="sidebar-card">
+        <p class="sidebar-label">Cuenta</p>
+        <h3>{{ managerName() }}</h3>
+        <p class="sidebar-text">{{ managerEmail() }}</p>
+        <p class="sidebar-text">{{ managerPhone() }}</p>
+      </article>
+
+      <article class="sidebar-card">
+        <p class="sidebar-label">Resumen</p>
+        <div class="metric-list">
+          <div class="metric-item">
+            <span>Total mascotas</span>
+            <strong>{{ totalPets() }}</strong>
+          </div>
+          <div class="metric-item">
+            <span>Total adoptadas</span>
+            <strong>{{ adoptedPets() }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="sidebar-card">
+        <p class="sidebar-label">Ayuda rápida</p>
+        <ul class="sidebar-list">
+          <li>Usa "Nueva mascota" para crear una ficha.</li>
+          <li>Edita cualquier mascota desde su tarjeta.</li>
+          <li>El borrado elimina la mascota de tu shelter.</li>
+        </ul>
+      </article>
+    </aside>
+
+    <section class="shelter-content">
+      <div class="content-header">
+        <div>
+          <p class="content-kicker">Mascotas</p>
+          <h2>Tus publicaciones</h2>
+        </div>
+        <p [class]="dashboardStateClass()" aria-live="polite">{{ dashboardFeedback() }}</p>
+      </div>
+
+      @if (isLoading()) {
+        <div class="empty-state">
+          <div>
+            <i class="bi bi-heart"></i>
+            <h3>Cargando panel...</h3>
+            <p>Estamos preparando las mascotas y la información de tu protectora.</p>
+          </div>
+        </div>
+      } @else if (!hasPets()) {
+        <div class="empty-state">
+          <div>
+            <i class="bi bi-heart"></i>
+            <h3>Aún no has creado mascotas</h3>
+            <p>Empieza creando la primera ficha para que aparezca en el panel.</p>
+            <button class="btn-primary" type="button" (click)="openFormForCreate()">
+              <i class="bi bi-plus-lg"></i>
+              Crear primera mascota
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="pets-list">
+          @for (pet of pets(); track pet.id) {
+            <article class="pet-card">
+              <div class="pet-card-top">
+                <div>
+                  <h3 class="pet-card-name">{{ pet.name || 'Mascota sin nombre' }}</h3>
+                  <p class="pet-card-meta">
+                    {{ pet.species?.name || 'Sin especie' }} · {{ pet.breed || 'Sin raza' }} ·
+                    {{ formatPetSex(pet.sex) }}
+                  </p>
+                </div>
+
+                <div class="pet-card-actions">
+                  <button class="btn-secondary" type="button" (click)="openFormForEdit(pet)">
+                    <i class="bi bi-pencil-square"></i>
+                    Editar
+                  </button>
+                  <button class="btn-secondary" type="button" (click)="deletePet(pet)">
+                    <i class="bi bi-trash3"></i>
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+
+              <div class="pet-card-tags">
+                <span class="pet-tag">{{ getStatusName(pet) }}</span>
+                <span class="pet-tag">{{ pet.sizes?.name || 'Sin tamaño' }}</span>
+                <span class="pet-tag">{{ pet.age ?? 'Edad no indicada' }} años</span>
+                <span class="pet-tag">{{ pet.pet_images.length }} fotos</span>
+              </div>
+
+              <p class="pet-description">{{ pet.description || 'Sin descripción.' }}</p>
+
+              <div class="pet-card-footer">
+                <span class="pet-created-at">Creada el {{ formatPetCreatedAt(pet.created_at) }}</span>
+                @if (isIncompletePet(pet)) {
+                  <span class="pet-tag">Ficha incompleta</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </section>
+</main>
+
+@if (isModalOpen()) {
+  <div class="modal-shell">
+    <div class="modal-backdrop" (click)="closeForm()"></div>
+
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pet-form-title">
+      <div class="modal-header">
+        <div>
+          <p class="content-kicker">Formulario</p>
+          <h2 id="pet-form-title">{{ petFormTitle() }}</h2>
+        </div>
+        <button class="icon-button" type="button" aria-label="Cerrar formulario" (click)="closeForm()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <form class="pet-form" [formGroup]="petForm" (ngSubmit)="savePet()" novalidate>
+        <div class="form-grid">
+          <label class="field-group">
+            <span>Nombre</span>
+            <input type="text" maxlength="120" formControlName="name" />
+          </label>
+
+          <label class="field-group">
+            <span>Sexo</span>
+            <select formControlName="sex">
+              <option value="">Sin especificar</option>
+              <option value="male">Macho</option>
+              <option value="female">Hembra</option>
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>Edad</span>
+            <input type="number" min="0" step="1" formControlName="age" />
+          </label>
+
+          <label class="field-group">
+            <span>Raza</span>
+            <input type="text" maxlength="120" formControlName="breed" />
+          </label>
+
+          <label class="field-group">
+            <span>Tamaño</span>
+            <select formControlName="sizeId">
+              <option value="">Selecciona un tamaño</option>
+              @for (size of catalogs().sizes; track size.id) {
+                <option [value]="size.id">{{ size.name }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>Estado</span>
+            <select formControlName="statusId">
+              <option value="">Selecciona un estado</option>
+              @for (status of catalogs().statuses; track status.id) {
+                <option [value]="status.id">{{ status.name }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>Especie</span>
+            <select formControlName="speciesId">
+              <option value="">Selecciona una especie</option>
+              @for (species of catalogs().species; track species.id) {
+                <option [value]="species.id">{{ species.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <label class="field-group field-group-full">
+          <span>Descripción</span>
+          <textarea rows="5" maxlength="3000" formControlName="description"></textarea>
+        </label>
+
+        <section class="field-group field-group-full">
+          <span>Fotos</span>
+          <label class="upload-dropzone" for="pet-images-input">
+            <input
+              id="pet-images-input"
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              (change)="handlePendingImages($event)" />
+            <strong>Añade fotos</strong>
+            <small>Selecciona una o varias imágenes para esta mascota.</small>
+          </label>
+
+          <div>
+            <p class="image-section-title">Fotos actuales</p>
+            <div class="image-grid image-grid-existing">
+              @if (existingImages().length > 0) {
+                @for (image of existingImages(); track image.id) {
+                  <article class="image-card">
+                    <img [src]="image.image_url" alt="Foto guardada de mascota" />
+                    <p class="image-card-name">Foto guardada</p>
+                    <button type="button" (click)="removeExistingImage(image.id)">Eliminar</button>
+                  </article>
+                }
+              } @else {
+                <p class="image-empty">No hay fotos guardadas todavía.</p>
+              }
+            </div>
+          </div>
+
+          <div>
+            <p class="image-section-title">Nuevas fotos</p>
+            <div class="image-grid">
+              @if (pendingImages().length > 0) {
+                @for (image of pendingImages(); track image.key) {
+                  <article class="image-card">
+                    <img [src]="image.previewUrl" alt="Vista previa de nueva foto" />
+                    <p class="image-card-name">{{ image.file.name }}</p>
+                    <button type="button" (click)="removePendingImage(image.key)">Quitar</button>
+                  </article>
+                }
+              } @else {
+                <p class="image-empty">No has seleccionado imágenes nuevas.</p>
+              }
+            </div>
+          </div>
+        </section>
+
+        <p [class]="formStateClass()" aria-live="polite">{{ formFeedback() }}</p>
+
+        <div class="modal-actions">
+          <button class="btn-secondary" type="button" (click)="closeForm()">Cancelar</button>
+          <button class="btn-primary" type="submit" [disabled]="isSaving()">{{ saveButtonLabel() }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

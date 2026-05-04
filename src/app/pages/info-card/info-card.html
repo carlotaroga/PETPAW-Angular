@@ -1,0 +1,230 @@
+<!-- Ficha completa de una mascota concreta con galeria, datos y acciones. -->
+<main class="page-wrap pet-detail-page">
+  <a class="back-link" routerLink="/adopt">
+    <i class="bi bi-arrow-left"></i>
+    Volver atrás
+  </a>
+
+  @if (isLoading()) {
+    <p class="detail-state">Cargando ficha de mascota...</p>
+  } @else if (errorMessage()) {
+    <div class="detail-state detail-state-error" role="alert">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="back-button" (click)="goBack()">Volver</button>
+    </div>
+  } @else if (pet(); as currentPet) {
+    <section class="pet-detail-shell">
+      <div class="pet-gallery">
+        @if (hasMultipleImages()) {
+          <button
+            type="button"
+            class="gallery-arrow gallery-arrow-left"
+            aria-label="Ver foto anterior"
+            (click)="showPreviousImage()">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+        }
+
+        <div class="gallery-image-frame">
+          <img [src]="activeImage()" [alt]="currentPet.name + ' en adopción'" />
+        </div>
+
+        @if (hasMultipleImages()) {
+          <button
+            type="button"
+            class="gallery-arrow gallery-arrow-right"
+            aria-label="Ver foto siguiente"
+            (click)="showNextImage()">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        }
+
+        @if (hasMultipleImages()) {
+          <div class="gallery-dots" role="tablist" aria-label="Selector de fotos">
+            @for (image of imageGallery(); track image.image_url; let index = $index) {
+              <button
+                type="button"
+                class="gallery-dot"
+                [class.is-active]="activeImageIndex() === index"
+                [attr.aria-label]="'Ver foto ' + (index + 1)"
+                [attr.aria-pressed]="activeImageIndex() === index"
+                (click)="setActiveImage(index)"></button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="pet-copy">
+        <div class="pet-heading">
+          <div class="pet-heading-copy">
+            <div class="pet-heading-main">
+              <h1>{{ currentPet.name }}</h1>
+
+              @if (currentPet.sex !== null) {
+                <span
+                  class="pet-sex"
+                  [attr.aria-label]="sexLabel()">
+                  <i
+                    class="bi"
+                    [class.bi-gender-male]="currentPet.sex === true"
+                    [class.bi-gender-female]="currentPet.sex === false"></i>
+                </span>
+              }
+            </div>
+
+            @if (isAdopted()) {
+              <span class="status-badge">{{ statusLabel() }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="pet-facts">
+          <article class="fact-card">
+            <span class="fact-label"><i class="bi bi-tag"></i> Raza</span>
+            <strong>{{ currentPet.breed || 'Raza no indicada' }}</strong>
+          </article>
+
+          <article class="fact-card">
+            <span class="fact-label"><i class="bi bi-hourglass-split"></i> Edad</span>
+            <strong>{{ ageLabel() }}</strong>
+          </article>
+
+          <article class="fact-card">
+            <span class="fact-label"><i class="bi bi-gender-ambiguous"></i> Género</span>
+            <strong>{{ sexLabel() }}</strong>
+          </article>
+
+          <article class="fact-card">
+            <span class="fact-label"><i class="bi bi-arrows-angle-expand"></i> Tamaño</span>
+            <strong>{{ currentPet.sizes?.name || 'Tamaño no indicado' }}</strong>
+          </article>
+        </div>
+
+        <section class="pet-section">
+          <h2>Descripción</h2>
+          <p>{{ currentPet.description || 'Esta mascota todavía no tiene descripción.' }}</p>
+        </section>
+
+        <section class="pet-section">
+          <h2>Protectora</h2>
+          <div class="shelter-card">
+            <strong>{{ currentPet.shelters?.name || 'Protectora no disponible' }}</strong>
+            @if (shelterLocation()) {
+              <p>{{ shelterLocation() }}</p>
+            }
+            @if (currentPet.shelters?.email) {
+              <a [href]="'mailto:' + currentPet.shelters?.email">{{ currentPet.shelters?.email }}</a>
+            }
+            @if (currentPet.shelters?.phone) {
+              <a [href]="'tel:' + currentPet.shelters?.phone">{{ currentPet.shelters?.phone }}</a>
+            }
+          </div>
+        </section>
+
+        <div class="pet-actions">
+          <button
+            type="button"
+            class="adopt-button"
+            [disabled]="isAdopted()"
+            (click)="openAdoptionModal()">
+            {{ isAdopted() ? 'Mascota adoptada' : 'Adoptar' }}
+          </button>
+          <button
+            type="button"
+            class="favorite-button"
+            [class.is-active]="isFavorite()"
+            [disabled]="isFavoritePending()"
+            [attr.aria-label]="favoriteButtonLabel()"
+            (click)="toggleFavorite()">
+            <i class="bi" [class.bi-heart]="!isFavorite()" [class.bi-heart-fill]="isFavorite()"></i>
+          </button>
+        </div>
+
+        @if (guestAdoptionNotice()) {
+          <div class="guest-adoption-notice" role="alert" aria-live="polite">
+            <p>{{ guestAdoptionNotice() }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="sponsor-banner">
+      <div class="sponsor-media">
+        <img src="/pexels-j-knappitsch-433287109-17821414.jpg" alt="Mascotas jugando" />
+      </div>
+
+      <div class="sponsor-content">
+        <h2 class="sponsor-title">No puedes adoptar? <span>Apadrina</span> una mascota</h2>
+        <p class="sponsor-text">
+          Ayuda a cubrir alimentación, cuidados veterinarios y necesidades básicas de una mascota
+          mientras encuentra un hogar definitivo.
+        </p>
+        <button class="sponsor-btn" type="button">
+          Apadrinar
+          <i class="bi bi-arrow-up-right"></i>
+        </button>
+      </div>
+    </section>
+  }
+</main>
+
+@if (isAdoptionModalOpen()) {
+  <div class="adoption-modal-backdrop" (click)="closeAdoptionModal()"></div>
+
+  <section
+    class="adoption-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adoption-modal-title"
+    aria-describedby="adoption-modal-description">
+    <div class="adoption-modal-card">
+      <div class="adoption-modal-header">
+        <div>
+          <p class="adoption-modal-kicker">Solicitud de adopción</p>
+          <h2 id="adoption-modal-title">Enviar mensaje a la protectora</h2>
+          <p id="adoption-modal-description">
+            Escribe tu mensaje y PETPAW lo enviará al correo de la protectora de esta mascota.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="adoption-modal-close"
+          aria-label="Cerrar formulario de adopción"
+          (click)="closeAdoptionModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <form class="adoption-form" [formGroup]="adoptionForm" (ngSubmit)="submitAdoptionRequest()">
+        <label class="adoption-form-label" for="adoption-message">Mensaje</label>
+        <textarea
+          id="adoption-message"
+          class="adoption-form-textarea"
+          formControlName="message"
+          rows="7"
+          placeholder="Escribe aquí tu mensaje para la protectora"></textarea>
+
+        <div class="adoption-form-actions">
+          <button type="button" class="adoption-form-cancel" (click)="closeAdoptionModal()">
+            Cancelar
+          </button>
+          <button type="submit" class="adoption-form-submit" [disabled]="isSubmittingAdoption()">
+            {{ isSubmittingAdoption() ? 'Enviando...' : 'Enviar' }}
+          </button>
+        </div>
+
+        @if (adoptionFeedback()) {
+          <p
+            class="adoption-form-feedback"
+            [class.is-error]="isAdoptionFeedbackError()"
+            [class.is-success]="!isAdoptionFeedbackError()"
+            role="alert"
+            aria-live="polite">
+            {{ adoptionFeedback() }}
+          </p>
+        }
+      </form>
+    </div>
+  </section>
+}

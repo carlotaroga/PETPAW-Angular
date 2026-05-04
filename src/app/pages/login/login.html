@@ -1,0 +1,93 @@
+<!-- Pantalla de inicio de sesion conectada con Supabase Auth. -->
+<main class="auth-page-shell auth-page-login">
+  <section class="auth-shell">
+    <section class="auth-left">
+      <a class="auth-back-link" routerLink="/">
+        <i class="bi bi-arrow-left"></i>
+        Volver al inicio
+      </a>
+
+      <p class="auth-kicker">Acceso a tu cuenta</p>
+      <h1 class="auth-title">Bienvenido de nuevo</h1>
+      <p class="auth-subtitle">
+        Inicia sesion para guardar favoritos, seguir tus solicitudes y continuar con el proceso de adopcion.
+      </p>
+
+      <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+        <div>
+          <label class="form-label" for="login-email">Correo electronico</label>
+          <!-- El email identifica la cuenta del usuario dentro de Supabase. -->
+          <input
+            id="login-email"
+            class="form-input"
+            type="email"
+            formControlName="email"
+            placeholder="email@gmail.com"
+            autocomplete="email" />
+        </div>
+
+        <div>
+          <label class="form-label" for="login-password">Contrasena</label>
+          <!-- La contrasena permite autenticar al usuario y recuperar su perfil privado. -->
+          <div class="input-wrap">
+            <input
+              id="login-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Ingresa tu contrasena"
+              autocomplete="current-password" />
+            <button
+              type="button"
+              class="password-toggle"
+              [attr.aria-label]="showPassword() ? 'Ocultar contrasena' : 'Mostrar contrasena'"
+              (click)="togglePasswordVisibility()">
+              <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Al iniciar sesion, la app actualiza la navbar para mostrar favoritos y perfil. -->
+        <button class="auth-submit" type="submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Accediendo...' : 'Iniciar sesion' }}
+        </button>
+
+        @if (feedback(); as currentFeedback) {
+          <p
+            class="auth-message"
+            [class.is-error]="currentFeedback.type === 'error'"
+            [class.is-success]="currentFeedback.type === 'success'"
+            role="alert"
+            aria-live="polite">
+            {{ currentFeedback.text }}
+          </p>
+        }
+      </form>
+
+      <p class="auth-hint">
+        No tienes una cuenta?
+        <a routerLink="/signup">Registrarse</a>
+      </p>
+    </section>
+
+    <section class="auth-right">
+      <div class="auth-right-media">
+        <img
+          ngSrc="/Login.jpg"
+          alt="Perro y gato juntos en la comunidad PETPAW"
+          fill
+          priority
+          sizes="(max-width: 992px) 100vw, 50vw"
+          class="auth-image" />
+      </div>
+
+      <div class="auth-right-content">
+        <span class="pill auth-pill"><i class="bi bi-heart-pulse"></i> Comunidad PETPAW</span>
+        <h2 class="auth-brand">PETPAW</h2>
+        <p class="auth-overlay-title">Animate a aumentar tu familia</p>
+        <p class="auth-overlay-copy">
+          Accede a tu perfil para descubrir mascotas, marcar tus favoritas y contactar con protectoras de toda Espana.
+        </p>
+      </div>
+    </section>
+  </section>
+</main>

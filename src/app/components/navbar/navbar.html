@@ -1,0 +1,256 @@
+<!-- Navbar principal con enlaces de navegacion y estado de sesion. -->
+<nav class="navbar fixed-top" aria-label="Navegacion principal">
+  <div class="container-fluid navbar-shell">
+    <a class="navbar-brand" routerLink="/" (click)="closeMenu()">PETPAW</a>
+
+    <div class="navbar-desktop">
+      <ul class="navbar-links" role="list">
+        <li>
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" routerLink="/adopt" routerLinkActive="is-active">Adopta</a>
+        </li>
+
+        <li>
+          <a class="nav-link" routerLink="/" fragment="contacto" (click)="closeMenu()">Contacto</a>
+        </li>
+      </ul>
+
+      <div class="navbar-actions" aria-label="Acciones de cuenta">
+        @if (isAuthReady()) {
+          @if (isAuthenticated()) {
+            <a
+              class="navbar-utility-link"
+              routerLink="/favorites"
+              routerLinkActive="is-active"
+              (click)="closeProfileMenu()">
+              <i class="bi bi-heart"></i>
+              <span>Favoritos</span>
+            </a>
+
+            <div class="navbar-profile-shell">
+              <button
+                class="navbar-profile-trigger"
+                type="button"
+                aria-haspopup="menu"
+                aria-controls="desktop-profile-menu"
+                [attr.aria-expanded]="isProfileMenuOpen()"
+                (click)="toggleProfileMenu($event)">
+                <span class="navbar-profile-avatar">{{ initials() }}</span>
+                <span class="navbar-profile-copy">
+                  <span class="navbar-profile-greeting">Hola, {{ displayName() }}</span>
+                  <span class="navbar-profile-role">{{ roleLabel() }}</span>
+                </span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+
+              @if (isProfileMenuOpen() && currentUser(); as user) {
+                <div id="desktop-profile-menu" class="navbar-profile-menu" role="menu">
+                  <div class="navbar-profile-summary">
+                    <span class="navbar-profile-avatar navbar-profile-avatar-large">{{ initials() }}</span>
+                    <div>
+                      <p class="navbar-profile-name">{{ fullName() }}</p>
+                      <p class="navbar-profile-email">{{ user.email }}</p>
+                    </div>
+                  </div>
+
+                  <button class="navbar-profile-item" type="button" role="menuitem" (click)="openAccountModal()">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Perfil</span>
+                  </button>
+
+                  @if (roleLabel() === 'Protectora') {
+                    <a
+                      class="navbar-profile-item"
+                      routerLink="/shelter-dashboard"
+                      role="menuitem"
+                      (click)="closeProfileMenu()">
+                      <i class="bi bi-grid"></i>
+                      <span>Panel shelter</span>
+                    </a>
+                  }
+
+                  <a
+                    class="navbar-profile-item"
+                    routerLink="/favorites"
+                    role="menuitem"
+                    (click)="closeProfileMenu()">
+                    <i class="bi bi-heart"></i>
+                    <span>Favoritos</span>
+                  </a>
+
+                  <button class="navbar-profile-item navbar-profile-item-logout" type="button" (click)="signOut()">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Cerrar sesion</span>
+                  </button>
+                </div>
+              }
+            </div>
+          } @else {
+            <app-button [label]="'Iniciar sesion'" [variant]="'outline'" [route]="'/login'"></app-button>
+            <app-button [label]="'Registrarse'" [route]="'/signup'"></app-button>
+          }
+        }
+      </div>
+    </div>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="mobile-navigation"
+      [attr.aria-expanded]="isOpen()"
+      aria-label="Abrir menu de navegacion"
+      (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+@if (isOpen()) {
+  <div class="offcanvas-backdrop fade show" (click)="closeMenu()"></div>
+}
+
+<div
+  id="mobile-navigation"
+  class="offcanvas offcanvas-end"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mobile-navigation-title"
+  [class.show]="isOpen()"
+  [attr.aria-hidden]="!isOpen()"
+  [style.visibility]="isOpen() ? 'visible' : 'hidden'">
+  <div class="offcanvas-header">
+    <h5 id="mobile-navigation-title" class="offcanvas-title">PETPAW</h5>
+    <button
+      class="btn-close"
+      type="button"
+      aria-label="Cerrar menu de navegacion"
+      (click)="closeMenu()"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <ul class="navbar-mobile-links" role="list">
+      <li>
+        <a
+          class="nav-link"
+          routerLink="/"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMenu()">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a class="nav-link" routerLink="/adopt" routerLinkActive="is-active" (click)="closeMenu()">
+          Adopta
+        </a>
+      </li>
+
+      <li>
+        <a class="nav-link" routerLink="/" fragment="contacto" (click)="closeMenu()">Contacto</a>
+      </li>
+    </ul>
+
+    @if (isAuthReady()) {
+      @if (isAuthenticated() && currentUser(); as user) {
+        <section class="navbar-mobile-profile" aria-label="Datos de cuenta">
+          <div class="navbar-mobile-profile-head">
+            <span class="navbar-profile-avatar navbar-profile-avatar-large">{{ initials() }}</span>
+            <div>
+              <p class="navbar-profile-name">{{ fullName() }}</p>
+              <p class="navbar-profile-email">{{ user.email }}</p>
+            </div>
+          </div>
+
+          <div class="navbar-mobile-actions" aria-label="Acciones de cuenta">
+            <button class="navbar-mobile-cta" type="button" (click)="openAccountModal()">
+              <i class="bi bi-person-badge"></i>
+              <span>Perfil</span>
+            </button>
+            @if (roleLabel() === 'Protectora') {
+              <a class="navbar-mobile-cta" routerLink="/shelter-dashboard" (click)="closeMenu()">
+                <i class="bi bi-grid"></i>
+                <span>Panel shelter</span>
+              </a>
+            }
+            <a class="navbar-mobile-cta" routerLink="/favorites" (click)="closeMenu()">
+              <i class="bi bi-heart"></i>
+              <span>Favoritos</span>
+            </a>
+            <button class="navbar-mobile-cta navbar-mobile-cta-logout" type="button" (click)="signOut()">
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Cerrar sesion</span>
+            </button>
+          </div>
+        </section>
+      } @else {
+        <div class="navbar-mobile-actions" aria-label="Acciones de cuenta">
+          <app-button
+            [label]="'Iniciar sesion'"
+            [variant]="'outline'"
+            [route]="'/login'"
+            [fullWidth]="true"></app-button>
+          <app-button [label]="'Registrarse'" [route]="'/signup'" [fullWidth]="true"></app-button>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+@if (isAccountModalOpen() && currentUser(); as user) {
+  <div class="account-modal-backdrop" (click)="closeAccountModal()"></div>
+
+  <section
+    class="account-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="account-modal-title">
+    <div class="account-modal-card">
+      <div class="account-modal-header">
+        <div>
+          <p class="account-modal-kicker">Mi cuenta</p>
+          <h2 id="account-modal-title">Datos personales</h2>
+        </div>
+
+        <button
+          type="button"
+          class="account-modal-close"
+          aria-label="Cerrar datos personales"
+          (click)="closeAccountModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="account-modal-grid">
+        <article class="account-modal-field">
+          <span>Nombre</span>
+          <strong>{{ fullName() }}</strong>
+        </article>
+
+        <article class="account-modal-field">
+          <span>Rol</span>
+          <strong>{{ roleLabel() }}</strong>
+        </article>
+
+        <article class="account-modal-field account-modal-field-full">
+          <span>Correo electronico</span>
+          <strong>{{ user.email }}</strong>
+        </article>
+
+        <article class="account-modal-field">
+          <span>Telefono</span>
+          <strong>{{ user.phone || 'Sin dato' }}</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+}

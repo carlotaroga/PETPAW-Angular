@@ -1,0 +1,138 @@
+:host {
+  display: block;
+}
+
+.favorites-page {
+  padding-top: 132px;
+  padding-bottom: 56px;
+}
+
+.favorites-hero {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 36px;
+  padding: 32px;
+  border-radius: 24px;
+  overflow: hidden;
+  background-image: url('/pexels-snapwire-46024.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(141, 115, 215, 0.12);
+  box-shadow: var(--shadow-soft);
+}
+
+.favorites-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 23, 33, 0.5);
+}
+
+.favorites-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.favorites-kicker {
+  margin: 0;
+  color: var(--medium-purple);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.favorites-title {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.favorites-copy {
+  margin: 0;
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.favorites-state {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #6f6788;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.favorites-state-error {
+  color: #8c304a;
+  border: 1px solid rgba(255, 133, 133, 0.38);
+}
+
+.favorites-empty {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.favorites-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  background: #8d73d7;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.favorites-link:focus-visible {
+  outline: 3px solid rgba(141, 115, 215, 0.26);
+  outline-offset: 3px;
+}
+
+.list-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  gap: 32px 24px;
+  justify-content: center;
+  justify-items: center;
+}
+
+@media (max-width: 1100px) {
+  .favorites-page.page-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .list-cards {
+    grid-template-columns: repeat(2, 340px);
+    width: 100%;
+    max-width: 704px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .favorites-page {
+    padding-top: 116px;
+    padding-bottom: 40px;
+  }
+
+  .favorites-hero {
+    padding: 24px 18px;
+    margin-bottom: 28px;
+  }
+
+  .list-cards {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 100%;
+    max-width: 100%;
+  }
+}

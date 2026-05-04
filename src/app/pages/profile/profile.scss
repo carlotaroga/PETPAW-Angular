@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+.account-page {
+  min-height: 100vh;
+  padding: 124px 20px 40px;
+  background: var(--background);
+}
+
+.account-shell {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid rgba(141, 115, 215, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-soft);
+}
+
+.account-kicker {
+  margin: 0 0 10px;
+  color: #8d73d7;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.account-title {
+  margin: 0;
+  color: #2e2841;
+  font-family: 'Yeseva One', serif;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.account-copy {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: #6f6788;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.account-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid rgba(141, 115, 215, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.account-card strong {
+  color: #2e2841;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.account-label {
+  color: #8f88a5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  background: #8d73d7;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-link:focus-visible {
+  outline: 3px solid rgba(141, 115, 215, 0.26);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .account-page {
+    padding-top: 104px;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+}

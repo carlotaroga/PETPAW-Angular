@@ -1,0 +1,44 @@
+<!-- Vista basica de perfil para consultar la informacion de la cuenta. -->
+<main class="account-page">
+  <section class="account-shell">
+    @if (!isAuthReady()) {
+      <p class="account-copy">Cargando tu perfil...</p>
+    } @else if (currentUser(); as user) {
+      <p class="account-kicker">Mi cuenta</p>
+      <h1 class="account-title">Perfil</h1>
+      <p class="account-copy">
+        Aqui puedes consultar los datos con los que has iniciado sesion en PETPAW.
+      </p>
+
+      <div class="account-grid">
+        <article class="account-card">
+          <span class="account-label">Nombre</span>
+          <strong>{{ fullName() }}</strong>
+        </article>
+
+        <article class="account-card">
+          <span class="account-label">Rol</span>
+          <strong>{{ roleLabel() }}</strong>
+        </article>
+
+        <article class="account-card">
+          <span class="account-label">Correo electronico</span>
+          <strong>{{ user.email }}</strong>
+        </article>
+
+        <article class="account-card">
+          <span class="account-label">Telefono</span>
+          <strong>{{ user.phone || 'Sin dato' }}</strong>
+        </article>
+      </div>
+    } @else {
+      <p class="account-kicker">Acceso privado</p>
+      <h1 class="account-title">Inicia sesion para ver tu perfil</h1>
+      <p class="account-copy">
+        Tu perfil te permite revisar tus datos y mantener sincronizada tu cuenta.
+      </p>
+
+      <a class="account-link" routerLink="/login">Ir a iniciar sesion</a>
+    }
+  </section>
+</main>

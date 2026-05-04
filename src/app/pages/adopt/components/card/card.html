@@ -1,0 +1,35 @@
+<!-- Card reutilizable para mostrar una mascota resumida en un listado. -->
+<article class="card-mascota">
+  <a class="card-link" [routerLink]="['/adopt', pet().id]" [attr.aria-label]="'Ver ficha de ' + pet().name">
+    <div class="card-media">
+      @if (isAdopted()) {
+        <span class="card-badge">{{ statusName() }}</span>
+      }
+
+      <img [src]="imageUrl()" [alt]="pet().name + ' en adopción'" />
+    </div>
+
+    <div class="card-body">
+      <div class="card-title">
+        <span data-name>{{ pet().name }}</span>
+
+        @if (pet().sex !== null) {
+          <span
+            data-sex
+            class="card-sex"
+            [attr.aria-label]="pet().sex ? 'Macho' : 'Hembra'">
+            <i
+              class="bi"
+              [class.bi-gender-male]="pet().sex === true"
+              [class.bi-gender-female]="pet().sex === false"></i>
+          </span>
+        }
+      </div>
+
+      <div class="card-meta" data-meta>
+        {{ ageLabel() }} · {{ pet().sizes?.name || 'Tamaño no indicado' }} ·
+        {{ pet().breed || 'Raza no indicada' }}
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,185 @@
+<!-- Landing principal con hero, informacion, adopcion, donaciones y contacto. -->
+
+  <main class="home-main">
+    <section id="inicio" class="home-section home-section-hero">
+      <div class="page-wrap">
+        <div class="home-hero-card">
+          <div class="home-hero-content">
+            <span class="pill hero-pill"><i class="bi bi-shield-check"></i> Adopción responsable en toda España</span>
+            <h1 class="home-title">Dale un hogar a quien mas lo <span class="title-accent">necesita</span></h1>
+            <p class="section-subtitle hero-copy">
+              Explora cientos de perros y gatos de protectoras de toda España y encuentra a tu compañero ideal.
+            </p>
+            <div class="hero-actions">
+              <app-button [label]="'Conoce nuestras mascotas'" [route]="'/adopt'"></app-button>
+              <app-button [label]="'Apóyanos donando'" [variant]="'outline'" [route]="'#servicios'"></app-button>
+            </div>
+          </div>
+
+          <div class="home-hero-media">
+            <img src="/pexels-oleksandra-17328960.jpg" alt="Chica abrazando a su perro" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="home-section">
+      <div class="page-wrap">
+        <div class="home-surface about-panel">
+          <div class="about-intro">
+            <div class="about-copy">
+              <h2 class="section-title">Brindamos a cada animal la vida <span class="title-accent">que merece</span></h2>
+              <p class="section-subtitle">
+                PETPAW es una organización sin fines de lucro dedicada a conectar todas las protectoras registradas de España y servir como plataforma de ayuda para ellas.
+              </p>
+            </div>
+
+            <div class="about-photo-card">
+              <img src="/pexels-helen1-16395147.jpg" alt="Gatos rescatados en una protectora" />
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <h3>1,200+</h3>
+              <p class="stat-label">Mascotas rescatadas</p>
+              <p class="stat-copy">Protectoras de toda España rescatan a más de 1200 perros y gatos de entornos inseguros y abandono.</p>
+            </article>
+
+            <article class="stat-card">
+              <h3>980+</h3>
+              <p class="stat-label">Adopciones completadas</p>
+              <p class="stat-copy">Casi mil perros ya han encontrado un hogar definitivo a través de nuestro programa de adopción.</p>
+            </article>
+
+            <article class="stat-card">
+              <h3>700+</h3>
+              <p class="stat-label">Mascotas disponibles</p>
+              <p class="stat-copy">En este momento, más de 700 perros y gatos esperan un hogar lleno de amor y los cuidados necesarios.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adoptar" class="home-section">
+      <div class="page-wrap">
+        <div class="adoption-layout">
+          <div class="adoption-photo">
+            <video
+              #adoptionVideo
+              autoplay
+              muted
+              playsinline
+              loop
+              preload="metadata"
+              poster="/perro.jpg"
+              aria-label="Perro esperando ser adoptado">
+              <source src="/video2.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="adoption-content">
+            <h2 class="section-title">Como adoptar a tu <span class="title-accent">nuevo amigo</span></h2>
+            <p class="section-subtitle">
+              Listo para llevar a casa a tu nuevo mejor amigo? Explora, conoce, adopta y comienza hoy mismo tu viaje de amor y alegria.
+            </p>
+
+            <div class="adoption-steps">
+              <article class="adoption-step">
+                <div class="step-icon"><i class="bi bi-search-heart"></i></div>
+                <h4>Encuentra tu mascota</h4>
+                <p>Explora y encuentra la mascota perfecta segun tus necesidades.</p>
+              </article>
+
+              <article class="adoption-step">
+                <div class="step-icon"><i class="bi bi-chat-heart"></i></div>
+                <h4>Contacta y conoce</h4>
+                <p>Presiona Adoptar y enviaremos un correo a la protectora para conocerte.</p>
+              </article>
+
+              <article class="adoption-step">
+                <div class="step-icon"><i class="bi bi-file-earmark-text"></i></div>
+                <h4>Completa el papeleo</h4>
+                <p>Completa y rellena los documentos proporcionados por la protectora.</p>
+              </article>
+
+              <article class="adoption-step">
+                <div class="step-icon"><i class="bi bi-house-heart"></i></div>
+                <h4>Llevalo a la casa</h4>
+                <p>Comienza una nueva etapa con tu nuevo amigo peludo.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="home-section">
+      <div class="page-wrap">
+        <div class="donation-banner">
+          <div class="donation-head">
+            <h2 class="section-title">Donar <span class="title-accent">salva vidas</span></h2>
+            <p class="section-subtitle">
+              Tu donacion puede marcar la diferencia y salvar vidas. Unete a nuestra mision de rescatar, cuidar y encontrar un hogar para mascotas necesitadas.
+            </p>
+          </div>
+
+          <div class="donation-options">
+            <article class="donation-option">
+              <div class="step-icon"><i class="bi bi-heart-pulse"></i></div>
+              <p>Haz una donacion unica para apoyar nuestros esfuerzos continuos en el rescate y cuidado de mascotas necesitadas.</p>
+              <app-button [label]="'Dona ahora'" [route]="'/adopt'"></app-button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="home-section">
+      <div class="page-wrap">
+        <div class="home-surface contact-panel">
+          <div class="contact-header">
+            <div class="contact-copy">
+              <h2 class="section-title">Estamos listos <span class="title-accent">para ayudarte</span></h2>
+              <p class="section-subtitle">
+                Necesitas ayuda o información con la adopción, voluntariado o donaciones? Envíanos tu mensaje y nuestro equipo se pondrá en contacto contigo.
+              </p>
+            </div>
+
+            <div class="contact-photo-card">
+              <img src="/pexels-rdne-7348856.jpg" alt="Mano acariciando a un perro" />
+            </div>
+          </div>
+
+          <div class="contact-details-row">
+            <article class="detail-item">
+              <span class="detail-label">Teléfono</span>
+              <p>902 90 87 56</p>
+            </article>
+
+            <article class="detail-item">
+              <span class="detail-label">Email</span>
+              <p>petpaw.org@gmail.com</p>
+            </article>
+
+            <article class="detail-item">
+              <span class="detail-label">Direccion</span>
+              <p>Calle Mendez Alvaro 32, 28045, Madrid</p>
+            </article>
+          </div>
+
+          <div id="map">
+            <iframe
+              id="contact-map-frame"
+              title="Ubicación PETPAW en Madrid"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              src="https://www.google.com/maps?q=Plaza%20de%20Oriente%2C%20Madrid&z=14&output=embed"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>

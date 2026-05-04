@@ -5,6 +5,7 @@
     "packageManager": "npm"
   },
   "newProjectRoot": "projects",
+  
   "projects": {
     "PetPaw-angular": {
       "projectType": "application",
@@ -30,7 +31,9 @@
               }
             ],
             "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.scss"
+               
             ]
           },
           "configurations": {

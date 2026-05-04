@@ -1,0 +1,198 @@
+<!-- Pantalla de registro que permite crear cuentas de usuario o protectora. -->
+<main class="auth-page-shell auth-page-signup">
+  <section class="auth-shell">
+    <section class="auth-left">
+      <a class="auth-back-link" routerLink="/">
+        <i class="bi bi-arrow-left"></i>
+        Volver al inicio
+      </a>
+
+      <p class="auth-kicker">Crear cuenta</p>
+      <h1 class="auth-title">Comienza ahora</h1>
+      <p class="auth-subtitle">
+        Completa tu perfil para adoptar, guardar favoritos o gestionar una protectora dentro de PETPAW.
+      </p>
+
+      <form class="auth-form" [formGroup]="signupForm" (ngSubmit)="submit()" novalidate>
+        <fieldset class="account-type-group">
+          <span class="form-label form-label-inline">Eres una protectora?</span>
+          <!-- Este selector decide si el formulario crea una cuenta de usuario o una cuenta de protectora. -->
+          <div class="account-type-options">
+            <label class="account-type-option" [class.is-selected]="!isShelterMode()" for="account-type-no">
+              <input id="account-type-no" type="radio" value="client" formControlName="accountType" />
+              <span>No</span>
+            </label>
+
+            <label class="account-type-option" [class.is-selected]="isShelterMode()" for="account-type-yes">
+              <input id="account-type-yes" type="radio" value="shelter" formControlName="accountType" />
+              <span>Si</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="signup-inline-row">
+          <div>
+            <label class="form-label" for="signup-name">{{ nameLabel() }}</label>
+            <!-- El nombre se usa como identificador visible del usuario o de la protectora. -->
+            <input
+              id="signup-name"
+              class="form-input"
+              type="text"
+              formControlName="name"
+              [placeholder]="isShelterMode() ? 'Ingresa el nombre de la protectora' : 'Ingresa tu nombre'"
+              [attr.autocomplete]="isShelterMode() ? 'organization' : 'given-name'" />
+          </div>
+
+          @if (!isShelterMode()) {
+            <div>
+              <label class="form-label" for="signup-lastname">Apellidos</label>
+              <!-- Los apellidos completan la ficha personal del usuario cliente. -->
+              <input
+                id="signup-lastname"
+                class="form-input"
+                type="text"
+                formControlName="surnames"
+                placeholder="Ingresa tus apellidos"
+                autocomplete="family-name" />
+            </div>
+          }
+        </div>
+
+        <div>
+          <label class="form-label" for="signup-email">Correo electronico</label>
+          <!-- El email sirve para autenticacion y para identificar de forma unica la cuenta. -->
+          <input
+            id="signup-email"
+            class="form-input"
+            type="email"
+            formControlName="email"
+            placeholder="email@gmail.com"
+            autocomplete="email" />
+        </div>
+
+        <div>
+          <label class="form-label" for="signup-phone">Numero de telefono</label>
+          <!-- El telefono queda disponible como dato de contacto en el perfil creado. -->
+          <input
+            id="signup-phone"
+            class="form-input"
+            type="tel"
+            formControlName="phone"
+            placeholder="+34 622 22 22 22"
+            autocomplete="tel" />
+        </div>
+
+        @if (isShelterMode()) {
+          <div>
+            <label class="form-label" for="signup-address">Direccion</label>
+            <!-- La direccion solo se pide cuando la cuenta pertenece a una protectora. -->
+            <input
+              id="signup-address"
+              class="form-input"
+              type="text"
+              formControlName="address"
+              placeholder="Calle, numero..."
+              autocomplete="street-address" />
+          </div>
+
+          <div>
+            <label class="form-label" for="signup-community">Comunidad autonoma</label>
+            <!-- La comunidad se usa para filtrar las provincias disponibles. -->
+            <select
+              id="signup-community"
+              class="form-input form-select"
+              formControlName="communityId"
+              [disabled]="isLoadingCatalogs()">
+              <option value="">Selecciona una comunidad</option>
+              @for (community of communities(); track community.id) {
+                <option [value]="community.id">{{ community.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" for="signup-province">Provincia</label>
+            <!-- La provincia se limita a las que pertenecen a la comunidad elegida. -->
+            <select
+              id="signup-province"
+              class="form-input form-select"
+              formControlName="provinceId"
+              [disabled]="availableProvinceOptions().length === 0">
+              <option value="">Selecciona una provincia</option>
+              @for (province of availableProvinceOptions(); track province.id) {
+                <option [value]="province.id">{{ province.name }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <div>
+          <label class="form-label" for="signup-password">Contrasena</label>
+          <!-- La contrasena protege la nueva cuenta y se envia a Supabase Auth durante el registro. -->
+          <div class="input-wrap">
+            <input
+              id="signup-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Ingresa tu contrasena"
+              autocomplete="new-password" />
+            <button
+              type="button"
+              class="password-toggle"
+              [attr.aria-label]="showPassword() ? 'Ocultar contrasena' : 'Mostrar contrasena'"
+              (click)="togglePasswordVisibility()">
+              <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+            </button>
+          </div>
+        </div>
+
+        <label class="agreement-row" for="signup-terms">
+          <input id="signup-terms" type="checkbox" formControlName="acceptedTerms" />
+          <span>Estoy de acuerdo con los terminos y condiciones</span>
+        </label>
+
+        <!-- Al registrarse, PETPAW crea la cuenta en Supabase y sincroniza el perfil propio de la app. -->
+        <button class="auth-submit" type="submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Creando cuenta...' : 'Registrarse' }}
+        </button>
+
+        @if (feedback(); as currentFeedback) {
+          <p
+            class="auth-message"
+            [class.is-error]="currentFeedback.type === 'error'"
+            [class.is-success]="currentFeedback.type === 'success'"
+            role="alert"
+            aria-live="polite">
+            {{ currentFeedback.text }}
+          </p>
+        }
+      </form>
+
+      <p class="auth-hint">
+        Ya tienes una cuenta?
+        <a routerLink="/login">Iniciar sesion</a>
+      </p>
+    </section>
+
+    <section class="auth-right">
+      <div class="auth-right-media">
+        <img
+          ngSrc="/Signup.jpg"
+          alt="Mascota esperando una nueva familia en PETPAW"
+          fill
+          priority
+          sizes="(max-width: 992px) 100vw, 50vw"
+          class="auth-image" />
+      </div>
+
+      <div class="auth-right-content">
+        <span class="pill auth-pill"><i class="bi bi-shield-check"></i> Registro seguro</span>
+        <h2 class="auth-brand">PETPAW</h2>
+        <p class="auth-overlay-title">Alguien te estara esperando...</p>
+        <p class="auth-overlay-copy">
+          Crea una cuenta de usuario o protectora y forma parte de una red pensada para la adopcion responsable.
+        </p>
+      </div>
+    </section>
+  </section>
+</main>

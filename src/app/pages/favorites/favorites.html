@@ -1,0 +1,41 @@
+<!-- Pagina privada donde se muestran las mascotas favoritas del usuario. -->
+<main class="favorites-page page-wrap">
+  <section class="favorites-hero">
+    @if (!isAuthReady()) {
+      <p class="favorites-copy">Cargando tus favoritos...</p>
+    } @else if (currentUser()) {
+      <p class="favorites-kicker">Favoritos</p>
+      <h1 class="favorites-title">Tus mascotas guardadas</h1>
+      <p class="favorites-copy">
+        Aquí se muestran las mascotas que has marcado con el corazón desde el catálogo de adopción.
+      </p>
+    } @else {
+      <p class="favorites-kicker">Acceso privado</p>
+      <h1 class="favorites-title">Inicia sesion para guardar favoritos</h1>
+      <p class="favorites-copy">
+        Necesitas una cuenta para asociar tus mascotas favoritas a tu perfil y recuperarlas después.
+      </p>
+
+      <a class="favorites-link" routerLink="/login">Ir a iniciar sesion</a>
+    }
+  </section>
+
+  @if (currentUser()) {
+    @if (isLoadingFavorites()) {
+      <p class="favorites-state">Cargando tus mascotas favoritas...</p>
+    } @else if (errorMessage()) {
+      <p class="favorites-state favorites-state-error" role="alert">{{ errorMessage() }}</p>
+    } @else if (favoritePets().length > 0) {
+      <div class="list-cards">
+        @for (pet of favoritePets(); track pet.id) {
+          <app-card [pet]="pet"></app-card>
+        }
+      </div>
+    } @else {
+      <div class="favorites-empty">
+        <p class="favorites-state">Todavía no has guardado ninguna mascota en favoritos.</p>
+        <a class="favorites-link" routerLink="/adopt">Explorar mascotas</a>
+      </div>
+    }
+  }
+</main>

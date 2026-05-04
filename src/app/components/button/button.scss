@@ -1,0 +1,51 @@
+:host {
+  display: inline-flex;
+}
+
+:host(.button-host-block) {
+  display: block;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background-color: #8d73d7;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #7f65cd;
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(141, 115, 215, 0.28);
+  outline-offset: 2px;
+}
+
+.btn-full-width {
+  width: 100%;
+}
+
+.btn-outline {
+  background-color: white;
+  color: #8d73d7;
+  border-color: #d2c4f4;
+}
+
+.btn-outline:hover {
+  background-color: #f7f2ff;
+}

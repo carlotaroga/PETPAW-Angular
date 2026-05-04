@@ -1,0 +1,19 @@
+<!-- Boton reutilizable que puede renderizar enlace interno, href o boton normal. -->
+@if (route(); as currentRoute) {
+  <a
+    class="btn"
+    [class.btn-outline]="variant() === 'outline'"
+    [class.btn-full-width]="fullWidth()"
+    [attr.href]="usesHref() ? currentRoute : null"
+    [routerLink]="usesHref() ? null : currentRoute">
+    {{ label() || 'Conoce nuestras mascotas' }}
+  </a>
+} @else {
+  <button
+    type="button"
+    class="btn"
+    [class.btn-outline]="variant() === 'outline'"
+    [class.btn-full-width]="fullWidth()">
+    {{ label() || 'Conoce nuestras mascotas' }}
+  </button>
+}
